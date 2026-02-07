@@ -1,0 +1,126 @@
+{
+  "name": "rag-retriever",
+  "version": "1.0.0",
+  "description": "Document retrieval tool for LLM",
+  "author": "User",
+  "functions": [
+    {
+      "name": "process_pdf",
+      "description": "Process a PDF file and store it in vector database",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "pdf_path": {
+            "type": "string",
+            "description": "Path to the PDF file"
+          }
+        },
+        "required": ["pdf_path"]
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "description": "Whether the operation was successful"
+          },
+          "message": {
+            "type": "string",
+            "description": "Operation result message"
+          }
+        }
+      }
+    },
+    {
+      "name": "retrieve_documents",
+      "description": "Retrieve relevant document chunks based on a query",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search query text"
+          },
+          "k": {
+            "type": "integer",
+            "default": 10,
+            "description": "Number of document chunks to return"
+          },
+          "threshold": {
+            "type": "number",
+            "default": 0.1,
+            "description": "Similarity score threshold"
+          }
+        },
+        "required": ["query"]
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "description": "Whether the operation was successful"
+          },
+          "data": {
+            "type": "array",
+            "description": "Array of relevant document chunks"
+          },
+          "message": {
+            "type": "string",
+            "description": "Operation result message"
+          }
+        }
+      }
+    },
+    {
+      "name": "list_documents",
+      "description": "List all processed documents",
+      "parameters": {
+        "type": "object",
+        "properties": {}
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "description": "Whether the operation was successful"
+          },
+          "data": {
+            "type": "array",
+            "description": "Array of processed document paths"
+          },
+          "message": {
+            "type": "string",
+            "description": "Operation result message"
+          }
+        }
+      }
+    }
+  ],
+  "examples": [
+    {
+      "function": "retrieve_documents",
+      "arguments": {
+        "query": "What is deep learning?",
+        "k": 5
+      },
+      "context": "The user asks about the definition of deep learning. I should use the retrieve_documents function to find relevant information from processed documents.",
+      "expected_result": "An object containing relevant document chunks about deep learning"
+    },
+    {
+      "function": "process_pdf",
+      "arguments": {
+        "pdf_path": "pdf/alice.pdf"
+      },
+      "context": "The user wants to process a new PDF file. I should use the process_pdf function to add it to the vector database.",
+      "expected_result": "An object indicating whether the PDF was processed successfully"
+    },
+    {
+      "function": "list_documents",
+      "arguments": {},
+      "context": "The user wants to see what documents have been processed. I should use the list_documents function to retrieve the list.",
+      "expected_result": "An object containing the list of processed document paths"
+    }
+  ]
+}

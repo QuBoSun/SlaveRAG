@@ -1,0 +1,25 @@
+# Core dependencies
+chromadb==1.4.1
+fastembed==0.7.4
+langchain-text-splitters==1.1.0
+pdfplumber==0.11.9
+python-docx==1.2.0
+
+# Required dependencies
+numpy==2.3.2
+pydantic==2.11.7
+pydantic_core==2.33.2
+
+# Optional dependencies for specific document formats
+# (These will be installed automatically by the above packages)
+
+# Development dependencies (optional)
+# pytest
+# black
+# flake8
+
+# Note:
+# This file contains only the essential dependencies for the core functionality.
+# The project has been converted from a Flask application to a standalone script,
+# so web-related dependencies have been removed.
+

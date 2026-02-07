@@ -1,0 +1,42 @@
+{
+  "name": "Test JSON File",
+  "description": "This is a test JSON file to verify the RAG system can handle JSON files properly.",
+  "version": "1.0.0",
+  "author": "User",
+  "features": [
+    "JSON parsing",
+    "Structure preservation",
+    "LLM optimization",
+    "Error handling"
+  ],
+  "config": {
+    "debug": true,
+    "timeout": 30,
+    "max_retries": 3,
+    "api_key": "your-api-key-here"
+  },
+  "data": {
+    "users": [
+      {
+        "id": 1,
+        "name": "John Doe",
+        "email": "john@example.com",
+        "active": true
+      },
+      {
+        "id": 2,
+        "name": "Jane Smith",
+        "email": "jane@example.com",
+        "active": false
+      }
+    ],
+    "stats": {
+      "total_users": 2,
+      "active_users": 1,
+      "inactive_users": 1,
+      "average_score": 85.5
+    }
+  },
+  "timestamp": "2026-02-07T12:00:00Z",
+  "is_test": true
+}
